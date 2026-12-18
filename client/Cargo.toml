@@ -1,0 +1,26 @@
+[package]
+name = "aimes-plugin-mirror-client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Shared plugin store mirror discovery, Ed25519 verification, SHA-256 integrity, and HTTP transport client"
+publish = false
+
+[features]
+default = []
+# Enable sync transport via ureq v3 (host crate controls TLS backend features)
+ureq = ["dep:ureq"]
+# Enable async transport via reqwest v0.12 (host crate controls TLS backend features)
+reqwest = ["dep:reqwest"]
+
+[dependencies]
+base64 = "0.22"
+ed25519-dalek = { version = "2", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "3", default-features = false, optional = true }
+reqwest = { version = "0.12", default-features = false, optional = true }
+
+[dev-dependencies]
+serde_json = "1"

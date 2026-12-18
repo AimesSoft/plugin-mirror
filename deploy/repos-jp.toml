@@ -1,0 +1,31 @@
+# Multi-app upstream mirror configuration for JP node (plugins.aimes-soft.com)
+# Place at /etc/aimes-plugin-mirror/repos.toml
+# Sensitive overrides (e.g. AIMES_MIRROR_WEBHOOK_SECRET) may be placed in /etc/aimes-plugin-mirror/env.
+
+listen = "127.0.0.1:18780"
+mode = "upstream"
+node = "jp"
+data_dir = "/var/lib/aimes-plugin-mirror"
+default_app = "misarin2"
+sync_interval_secs = 60
+signing_key_file = "/etc/misarin-plugin-mirror/signing.key"
+max_inline_icon_bytes = 262144
+max_total_inline_icons_bytes = 2097152
+
+[[apps]]
+id = "misarin2"
+repo_url = "https://github.com/AimesSoft/misarin2_plugin.git"
+branch = "main"
+filter_mode = "package_only"
+
+[[apps]]
+id = "erika"
+repo_url = "https://github.com/AimesSoft/erika_plugins.git"
+branch = "main"
+filter_mode = "full_plugins"
+
+[[apps]]
+id = "enji"
+repo_url = "https://github.com/MCDFsteve/enji-plugins.git"
+branch = "main"
+filter_mode = "package_only"

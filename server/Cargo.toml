@@ -1,0 +1,38 @@
+[package]
+name = "aimes-plugin-mirror"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Multi-app plugin store acceleration mirror server (upstream Git & downstream CAS sync)"
+publish = false
+
+[[bin]]
+name = "aimes-plugin-mirror"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+base64 = "0.22"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive", "env"] }
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+futures-util = "0.3"
+hex = "0.4"
+hmac = "0.12"
+mime_guess = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "gzip", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tar = "0.4"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+toml = "0.8"
+tower-http = { version = "0.6", features = ["cors", "compression-gzip", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }

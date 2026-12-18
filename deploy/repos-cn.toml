@@ -1,0 +1,43 @@
+# Multi-app downstream mirror configuration for CN node
+# Place at /etc/aimes-plugin-mirror/repos.toml
+
+listen = "127.0.0.1:18780"
+mode = "downstream"
+node = "cn"
+data_dir = "/var/lib/aimes-plugin-mirror"
+default_app = "misarin2"
+upstream_base_url = "https://plugins.aimes-soft.com"
+sync_interval_secs = 60
+signing_key_file = "/etc/misarin-plugin-mirror/signing.key"
+max_inline_icon_bytes = 262144
+max_total_inline_icons_bytes = 2097152
+
+[[apps]]
+id = "misarin2"
+repo_url = "https://github.com/AimesSoft/misarin2_plugin.git"
+branch = "main"
+filter_mode = "package_only"
+blob_sources = [
+    "https://cdn.jsdelivr.net/gh/AimesSoft/misarin2_plugin@{rev}/{path}",
+    "https://ghfast.top/https://raw.githubusercontent.com/AimesSoft/misarin2_plugin/{rev}/{path}",
+]
+
+[[apps]]
+id = "erika"
+repo_url = "https://github.com/AimesSoft/erika_plugins.git"
+branch = "main"
+filter_mode = "full_plugins"
+blob_sources = [
+    "https://cdn.jsdelivr.net/gh/AimesSoft/erika_plugins@{rev}/{path}",
+    "https://ghfast.top/https://raw.githubusercontent.com/AimesSoft/erika_plugins/{rev}/{path}",
+]
+
+[[apps]]
+id = "enji"
+repo_url = "https://github.com/MCDFsteve/enji-plugins.git"
+branch = "main"
+filter_mode = "package_only"
+blob_sources = [
+    "https://cdn.jsdelivr.net/gh/MCDFsteve/enji-plugins@{rev}/{path}",
+    "https://ghfast.top/https://raw.githubusercontent.com/MCDFsteve/enji-plugins/{rev}/{path}",
+]
